@@ -1033,7 +1033,7 @@ html[data-theme="light"] .proj-feat{color:#0a0a0a}
     <div class="about-left">
       <div class="about-intro">Hi, I'm <span>Saifeldin Mohamed Saied</span> — a Software Engineering Student at Egyptian Chinese University with a passion for systems programming, AI, and full-stack development.</div>
       <p class="about-p">I'm currently pursuing my B.Sc. at <strong>Egyptian Chinese University (ECU)</strong> in Cairo, after previously studying at Cairo University's Faculty of Computers & AI. My academic journey is driven by a deep curiosity about how things work under the hood — from memory management in C++ to collision-resolution in multi-agent pathfinding.</p>
-      <p class="about-p">My technical toolkit spans <strong>systems programming</strong> with C++ and OOP design patterns, <strong>AI algorithms</strong> including A* and MAPF for multi-agent coordination, <strong>full-stack web development</strong> using Flask and vanilla JavaScript, and <strong>networking & cybersecurity</strong> fundamentals. I believe in building things that matter — whether it's a hospital management system or a luxury dealership website.</p>
+      <p class="about-p">My technical toolkit spans <strong>systems programming</strong> with C, C++ and OOP design patterns, <strong>AI algorithms</strong> including A* and MAPF for multi-agent coordination, <strong>full-stack web development</strong> using Flask and vanilla JavaScript, and <strong>networking & cybersecurity</strong> fundamentals. I believe in building things that matter — whether it's a hospital management system or a luxury dealership website.</p>
       <p class="about-p">I've shipped <strong>eighteen projects</strong> — including real client work such as a luxury dealership platform for <strong>El Gehad Automotive</strong>, a corporate site for an ELV systems integrator, and a booking assistant for people with disabilities — alongside nine certifications, led by a professional <strong>NovaStar LED Technician</strong> credential and six Mahara-Tech certificates from Egypt's Ministry of Communications.</p>
     </div>
     <div class="about-right rev-r">
@@ -1047,7 +1047,7 @@ html[data-theme="light"] .proj-feat{color:#0a0a0a}
       <div class="about-right-divider"></div>
       <div class="about-right-lbl" style="margin-bottom:14px">Core Skills</div>
       <div class="tags">
-        <span class="tag">C++ OOP</span><span class="tag">A* Pathfinding</span><span class="tag">MAPF</span>
+        <span class="tag">C</span><span class="tag">C++ OOP</span><span class="tag">A* Pathfinding</span><span class="tag">MAPF</span>
         <span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">Flask</span>
         <span class="tag">SQLite</span><span class="tag">Ethical Hacking</span><span class="tag">Networking</span>
         <span class="tag">HTML/CSS</span><span class="tag">Bootstrap 5</span><span class="tag">LED Systems</span>
@@ -1100,14 +1100,14 @@ html[data-theme="light"] .proj-feat{color:#0a0a0a}
       <div>
         <div class="proj-num"><span class="pnum">02</span><span class="ptag">ECU TEAM PROJECT</span><span class="ptag ptag-acc">SYSTEMS &amp; EMBEDDED</span></div>
         <h3 class="proj-title">KV Snapshot &mdash; Crash-Safe Key&ndash;Value Store with Atomic Snapshots</h3>
-        <p class="proj-desc">Team-built in-memory key&ndash;value store with crash-safe, checksummed snapshot files, a REST API, an interactive CLI, and a browser dashboard. Implemented with the Python standard library only &mdash; no Flask, no database, no third-party runtime dependencies.</p>
+        <p class="proj-desc">Team-built in-memory key&ndash;value store in C99 with crash-safe, checksummed snapshot files, a REST API, an interactive CLI, and a browser dashboard. No third-party libraries &mdash; the hash map, JSON parser, HTTP server, and SHA-256 are all part of the source tree.</p>
         <ul class="proj-buls">
           <li>Designed a binary <code>KVSN</code> format with a SHA-256 trailer, length bounds, and UTF-8 validation so corrupt or truncated files never reach live memory</li>
-          <li>Implemented the crash-safe write protocol: temp file &rarr; flush + <code>fsync</code> &rarr; atomic <code>os.replace</code> &rarr; directory <code>fsync</code> on POSIX</li>
-          <li>Built a thread-safe store, REST API, interactive CLI, and a warm editorial dashboard; delivered a 20-page report and a 15-page code-discussion guide</li>
-          <li>Wrote 72 unit and integration tests with failure injection, plus a GitHub Actions matrix on Python 3.10/3.12 for Ubuntu and Windows</li>
+          <li>Implemented the crash-safe write protocol: temp file &rarr; flush + <code>fsync</code>/<code>_commit</code> &rarr; atomic <code>rename</code>/<code>MoveFileEx</code> &rarr; directory <code>fsync</code> on POSIX</li>
+          <li>Built a thread-safe store with Win32 and POSIX threading, a hand-written HTTP/1.1 server, an interactive CLI, and a warm editorial dashboard; delivered a 23-page report and an 18-page code-discussion guide</li>
+          <li>Wrote 78 test functions with 1,114 assertions and injected write/fsync/rename/read failures; CI builds and tests on Windows and Ubuntu</li>
         </ul>
-        <div class="stack"><span class="stag">Python</span><span class="stag">Standard Library</span><span class="stag">SHA-256</span><span class="stag">Atomic I/O</span><span class="stag">Threading</span><span class="stag">REST API</span><span class="stag">GitHub Actions</span></div>
+        <div class="stack"><span class="stag">C99</span><span class="stag">No Runtime Dependencies</span><span class="stag">SHA-256</span><span class="stag">Atomic I/O</span><span class="stag">POSIX / Win32</span><span class="stag">REST API</span><span class="stag">GitHub Actions</span></div>
         <div class="proj-links"><a class="plink" href="https://github.com/seifmomo/kv-snapshot" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a><a class="plink plink-live" href="https://github.com/seifmomo/kv-snapshot/blob/main/docs/KV-Snapshot-Project-Report.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i> Project Report</a></div>
       </div>
       <div class="proj-visual"><img src="img/projects/kv-snapshot.jpg" alt="KV Snapshot cover art with a database stack, key and checksummed snapshot file" width="1200" height="750" loading="lazy" decoding="async"></div>
