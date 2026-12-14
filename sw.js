@@ -1,4 +1,4 @@
-const VERSION = 'sms-portfolio-v9';
+const VERSION = 'sms-portfolio-v10';
 const base = self.registration.scope;
 const PRECACHE = [
   base,
